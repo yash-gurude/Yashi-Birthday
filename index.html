@@ -3,21 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JAN_07 // SECURE TERMINAL FOR YASHI</title>
-  <!-- Tailwind CSS -->
+  <title>YASHI // Birthday Decryption Terminal</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Monospace & Clean Sans Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
   <style>
     :root {
-      --bg-deep: #0a0608;
-      --bg-panel: rgba(24, 11, 17, 0.86);
-      --accent: #ff5c8a;
-      --accent-soft: #ff9ebb;
-      --accent-glow: rgba(255, 92, 138, 0.35);
+      --bg-deep: #0b060a;
+      --bg-panel: #140b12;
+      --bg-card: #1c0f19;
+      --rose-main: #fb7185;
+      --rose-bright: #fda4af;
+      --rose-hot: #f43f5e;
+      --rose-soft: rgba(251, 113, 133, 0.16);
+      --border-rose: rgba(251, 113, 133, 0.28);
+      --text-main: #fff1f2;
+      --text-muted: #d6a8b2;
     }
 
     * {
@@ -27,55 +29,58 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 18% 15%, rgba(255, 92, 138, 0.16), transparent 42%),
-        radial-gradient(circle at 85% 82%, rgba(255, 158, 187, 0.12), transparent 45%),
-        var(--bg-deep);
-      color: #ffeaf1;
-      font-family: "JetBrains Mono", monospace;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(244, 63, 94, 0.18), transparent 42%),
+        radial-gradient(circle at 85% 88%, rgba(251, 113, 133, 0.14), transparent 45%);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
     }
 
-    /* Subtle CRT scanline overlay */
-    .scanlines::before {
-      content: "";
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Subtle CRT scanline texture */
+    .scanlines {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 40;
       background: repeating-linear-gradient(
         to bottom,
-        rgba(255, 255, 255, 0.022) 0px,
-        rgba(255, 255, 255, 0.022) 1px,
+        rgba(255, 255, 255, 0.015) 0px,
+        rgba(255, 255, 255, 0.015) 1px,
         transparent 1px,
         transparent 3px
       );
     }
 
-    .terminal-card {
-      background: var(--bg-panel);
-      border: 1px solid rgba(255, 92, 138, 0.32);
+    .terminal-shell {
+      background: linear-gradient(180deg, rgba(24, 12, 21, 0.95), rgba(16, 8, 14, 0.98));
+      border: 1px solid var(--border-rose);
       box-shadow:
-        0 0 0 1px rgba(255, 158, 187, 0.08) inset,
         0 20px 60px rgba(0, 0, 0, 0.65),
-        0 0 40px rgba(255, 92, 138, 0.12);
-      backdrop-filter: blur(14px);
+        0 0 36px rgba(244, 63, 94, 0.14);
+    }
+
+    .rose-glow {
+      text-shadow: 0 0 14px rgba(251, 113, 133, 0.45);
     }
 
     .cursor-blink {
       display: inline-block;
-      width: 0.55em;
+      width: 9px;
       height: 1.05em;
-      background: var(--accent);
-      vertical-align: text-bottom;
+      background: var(--rose-main);
+      vertical-align: middle;
       margin-left: 4px;
-      animation: blink 0.95s steps(2, start) infinite;
+      animation: blink 1s steps(2, start) infinite;
     }
 
     @keyframes blink {
-      to {
-        visibility: hidden;
-      }
+      to { visibility: hidden; }
     }
 
     @keyframes shake {
@@ -86,8 +91,8 @@
       80% { transform: translateX(5px); }
     }
 
-    .shake {
-      animation: shake 0.38s ease-in-out;
+    .animate-shake {
+      animation: shake 0.36s ease-in-out;
     }
 
     @keyframes fadeUp {
@@ -105,9 +110,59 @@
       animation: fadeUp 0.45s ease-out forwards;
     }
 
-    .letter-text {
-      font-family: "Inter", sans-serif;
-      line-height: 1.75;
+    .btn-rose {
+      background: linear-gradient(135deg, #f43f5e, #fb7185);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(244, 63, 94, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-rose:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 10px 28px rgba(244, 63, 94, 0.5);
+    }
+
+    .btn-rose:active {
+      transform: scale(0.97);
+    }
+
+    .btn-outline-rose {
+      background: rgba(251, 113, 133, 0.08);
+      border: 1px solid rgba(251, 113, 133, 0.38);
+      color: #fecdd3;
+      transition: all 0.18s ease;
+    }
+
+    .btn-outline-rose:hover {
+      background: rgba(251, 113, 133, 0.18);
+      border-color: #fb7185;
+    }
+
+    .photo-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(251, 113, 133, 0.26);
+      background: #1a0d16;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(251, 113, 133, 0.65);
+      box-shadow: 0 12px 30px rgba(244, 63, 94, 0.24);
+    }
+
+    .photo-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.04);
     }
 
     #confetti-canvas {
@@ -120,181 +175,198 @@
     }
   </style>
 </head>
-<body class="scanlines flex items-center justify-center p-3 sm:p-6">
-  <!-- Full-screen confetti canvas -->
+<body class="antialiased selection:bg-rose-500/40 selection:text-white">
+  <!-- Subtle CRT scanlines -->
+  <div class="scanlines"></div>
+
+  <!-- Confetti Canvas -->
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- Main Terminal Container -->
-  <main class="w-full max-w-2xl relative z-10 my-4">
-    <section class="terminal-card rounded-3xl overflow-hidden">
-      <!-- Top Terminal Header Bar -->
-      <header class="flex items-center justify-between px-4 sm:px-6 py-3.5 bg-black/55 border-b border-pink-400/25">
+  <!-- Main Container -->
+  <main class="relative z-10 max-w-2xl mx-auto px-3 sm:px-5 py-5 sm:py-8">
+    <section class="terminal-shell rounded-2xl overflow-hidden">
+      <!-- Terminal Window Header -->
+      <header class="flex items-center justify-between px-4 py-3 border-b border-rose-400/20 bg-rose-950/30">
         <div class="flex items-center gap-2">
-          <span class="w-3 h-3 rounded-full bg-[#ff5c8a] shadow-[0_0_8px_#ff5c8a]"></span>
-          <span class="w-3 h-3 rounded-full bg-[#ff9ebb]/80"></span>
-          <span class="w-3 h-3 rounded-full bg-pink-200/40"></span>
+          <span class="w-3 h-3 rounded-full bg-rose-500 shadow-sm shadow-rose-500/60"></span>
+          <span class="w-3 h-3 rounded-full bg-pink-400/80"></span>
+          <span class="w-3 h-3 rounded-full bg-rose-300/60"></span>
+          <span class="ml-2 font-mono-tech text-xs sm:text-sm text-rose-200/90 tracking-wide">
+            LOVE_VAULT // YASHI.EXE
+          </span>
         </div>
-        <div class="text-[11px] sm:text-xs tracking-[0.18em] uppercase text-pink-200/80 font-semibold truncate px-2">
-          JAN_07 // YASHI_VAULT.ENC
-        </div>
-        <div id="status-badge" class="text-[10px] sm:text-[11px] px-2.5 py-1 rounded-full bg-pink-500/15 border border-pink-400/35 text-[#ff9ebb] font-semibold">
-          LOCKED
-        </div>
+        <span id="status-badge" class="font-mono-tech text-[11px] px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-400/30 text-rose-200">
+          BOOTING...
+        </span>
       </header>
 
-      <!-- Terminal Body -->
-      <div class="p-4 sm:p-7 space-y-5">
-        <!-- Boot Sequence Log -->
-        <div id="boot-log" class="text-xs sm:text-sm text-pink-200/85 space-y-1.5 min-h-[82px]"></div>
-
-        <!-- Progress Bar -->
-        <div id="progress-wrapper" class="hidden space-y-1.5">
-          <div class="flex items-center justify-between text-[11px] uppercase tracking-widest text-pink-200/75">
-            <span>Decryption Progress</span>
-            <span id="progress-label">0 / 4 LAYERS</span>
-          </div>
-          <div class="w-full h-2 rounded-full bg-black/60 border border-pink-400/25 overflow-hidden">
-            <div id="progress-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-[#ff5c8a] to-[#ff9ebb] transition-all duration-500"></div>
-          </div>
+      <!-- Progress Bar -->
+      <div class="px-4 sm:px-6 pt-4">
+        <div class="flex items-center justify-between text-xs font-mono-tech text-rose-200/75 mb-1.5">
+          <span id="progress-label">DECRYPTION PROGRESS</span>
+          <span id="progress-count">0 / 4 LAYERS</span>
         </div>
+        <div class="w-full h-2 rounded-full bg-rose-950/70 overflow-hidden border border-rose-400/15">
+          <div id="progress-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-rose-600 via-rose-400 to-pink-300 transition-all duration-500"></div>
+        </div>
+      </div>
 
-        <!-- Unlocked Messages Log -->
+      <!-- Terminal Body -->
+      <div class="p-4 sm:p-6 space-y-5">
+        <!-- Boot Sequence Log -->
+        <div id="boot-log" class="font-mono-tech text-xs sm:text-sm text-rose-200/85 space-y-1.5 bg-black/30 rounded-xl p-3.5 border border-rose-400/15 min-h-[108px]"></div>
+
+        <!-- Unlocked Messages Stack -->
         <div id="unlocked-messages" class="space-y-4"></div>
 
-        <!-- Active Security Prompt Card -->
-        <div id="prompt-card" class="hidden rounded-2xl p-4 sm:p-5 bg-black/45 border border-pink-400/30 space-y-4">
+        <!-- Active Passcode Challenge Box -->
+        <div id="challenge-box" class="hidden rounded-2xl bg-rose-950/25 border border-rose-400/25 p-4 sm:p-5 space-y-4 fade-up">
           <div class="flex items-center justify-between gap-2">
-            <span id="layer-tag" class="text-[11px] font-bold tracking-[0.2em] uppercase text-[#ff9ebb]">
-              LAYER 1 // IDENTITY CHECK
+            <span id="layer-tag" class="font-mono-tech text-xs uppercase tracking-wider px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-200 border border-rose-400/30">
+              LAYER 1
             </span>
-            <span id="attempt-indicator" class="text-[10px] text-pink-200/55"></span>
+            <span class="font-mono-tech text-[11px] text-rose-300/70">
+              ENCRYPTED MEMORY
+            </span>
           </div>
 
-          <p id="layer-question" class="text-sm sm:text-base text-pink-50 font-medium leading-relaxed"></p>
+          <h2 id="question-text" class="text-base sm:text-lg font-semibold text-rose-50 leading-snug"></h2>
 
-          <form id="passcode-form" class="flex flex-col sm:flex-row gap-2.5" autocomplete="off">
-            <div class="relative flex-1">
-              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#ff5c8a] font-bold select-none">&gt;</span>
-              <input
-                id="passcode-input"
-                type="text"
-                placeholder="Type your answer..."
-                class="w-full pl-8 pr-4 py-3 rounded-xl bg-[#12080d] border border-pink-400/35 text-pink-50 placeholder-pink-200/35 text-sm focus:outline-none focus:border-[#ff5c8a] focus:ring-2 focus:ring-[#ff5c8a]/30 transition-all"
-              />
-            </div>
+          <form id="answer-form" class="flex flex-col sm:flex-row gap-2.5" autocomplete="off">
+            <input
+              id="answer-input"
+              type="text"
+              placeholder="Type your answer here..."
+              class="w-full flex-1 rounded-xl bg-black/45 border border-rose-400/30 px-4 py-3 text-sm sm:text-base text-rose-50 placeholder-rose-300/40 focus:outline-none focus:border-rose-400 focus:ring-2 focus:ring-rose-500/30 font-mono-tech"
+            />
             <button
-              id="submit-btn"
               type="submit"
-              class="px-5 py-3 rounded-xl bg-gradient-to-r from-[#ff5c8a] to-[#ff7ea5] text-[#0a0608] font-bold text-xs sm:text-sm uppercase tracking-wider hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_0_20px_rgba(255,92,138,0.35)]"
+              id="submit-btn"
+              class="btn-rose rounded-xl px-5 py-3 font-mono-tech text-sm font-semibold tracking-wide shrink-0 cursor-pointer"
             >
-              Decrypt
+              DECRYPT ↵
             </button>
           </form>
 
-          <!-- Feedback / Error Line -->
-          <div id="feedback-box" class="hidden text-xs sm:text-sm rounded-xl px-3.5 py-2.5 border"></div>
+          <!-- Feedback & Hint Area -->
+          <div id="feedback-msg" class="hidden font-mono-tech text-xs sm:text-sm text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3.5 py-2.5"></div>
+          <div id="hint-box" class="hidden font-mono-tech text-xs text-pink-200/85 bg-pink-500/10 border border-pink-400/25 rounded-xl px-3.5 py-2"></div>
         </div>
 
-        <!-- Final Choice Card: Who loves more? -->
-        <div id="final-choice-card" class="hidden rounded-2xl p-5 sm:p-6 bg-black/50 border border-pink-400/35 space-y-4 fade-up">
-          <div class="text-[11px] font-bold tracking-[0.2em] uppercase text-[#ff9ebb]">
+        <!-- Final Question: Who loves more? -->
+        <div id="final-choice-box" class="hidden rounded-2xl bg-gradient-to-br from-rose-950/50 to-pink-950/35 border border-rose-400/35 p-5 sm:p-6 text-center space-y-4 fade-up">
+          <div class="font-mono-tech text-xs tracking-widest uppercase text-rose-300">
             FINAL VERIFICATION // ONE LAST QUESTION
           </div>
-          <p class="text-base sm:text-lg font-semibold text-pink-50">
-            Who loves more?
+          <h2 class="text-xl sm:text-2xl font-bold text-rose-50 rose-glow">
+            Who loves more? ❤️
+          </h2>
+          <p class="text-xs sm:text-sm text-rose-200/80">
+            Choose wisely to unlock your birthday surprise, music &amp; memories.
           </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+          <div class="grid grid-cols-2 gap-3 pt-1 max-w-md mx-auto">
             <button
-              id="btn-yashashree"
               type="button"
-              class="w-full py-3.5 px-4 rounded-xl border border-pink-400/40 bg-pink-500/10 text-pink-100 font-bold text-sm uppercase tracking-wider hover:bg-pink-500/20 active:scale-[0.98] transition-all"
+              id="btn-yashashree"
+              class="btn-outline-rose rounded-xl py-3.5 px-4 font-semibold text-sm sm:text-base cursor-pointer"
             >
               Yashashree
             </button>
             <button
-              id="btn-yash"
               type="button"
-              class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#ff5c8a] to-[#ff7ea5] text-[#0a0608] font-bold text-sm uppercase tracking-wider hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_0_22px_rgba(255,92,138,0.35)]"
+              id="btn-yash"
+              class="btn-rose rounded-xl py-3.5 px-4 font-semibold text-sm sm:text-base cursor-pointer"
             >
               Yash
             </button>
           </div>
-          <div id="choice-feedback" class="hidden text-xs sm:text-sm rounded-xl px-3.5 py-2.5 border border-red-400/50 bg-red-500/15 text-red-200 font-semibold"></div>
+
+          <div id="choice-feedback" class="hidden font-mono-tech text-sm font-semibold text-rose-400 pt-1"></div>
         </div>
 
-        <!-- Final Celebration Section (Unlocked when she clicks Yash) -->
-        <div id="final-section" class="hidden space-y-5 fade-up">
-          <!-- Congratulation Banner -->
-          <div class="rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-pink-500/20 via-black/50 to-rose-500/15 border border-pink-400/45 text-center space-y-2">
-            <div class="text-[11px] font-bold tracking-[0.25em] uppercase text-[#ff9ebb]">
+        <!-- Final Celebration, Song & Photo Collage -->
+        <div id="final-celebration" class="hidden space-y-5 fade-up">
+          <!-- Celebration Banner -->
+          <div class="rounded-2xl bg-gradient-to-br from-rose-500/20 via-pink-500/15 to-rose-950/40 border border-rose-400/40 p-5 text-center space-y-2">
+            <div class="inline-block font-mono-tech text-xs px-3 py-1 rounded-full bg-rose-500/25 border border-rose-300/35 text-rose-100">
               ACCESS GRANTED // 100% DECRYPTED
             </div>
-            <h1 id="final-title" class="text-lg sm:text-xl font-bold text-pink-50 leading-snug">
-              Finally! Someone deserves to read this love letter. ❤️
-            </h1>
-            <p class="text-xs sm:text-sm text-pink-200/85">
-              Congratulations! Obviously Yash loves you more — happy birthday, my favourite human.
+            <h2 id="final-title" class="text-xl sm:text-2xl font-bold text-rose-50 rose-glow pt-1"></h2>
+            <p class="text-sm sm:text-base text-rose-100/90">
+              Congratulations! Correct answer — Yash obviously loves you way more! ❤️
             </p>
           </div>
 
-          <!-- Background Music Control Bar -->
-          <div id="music-bar" class="rounded-2xl p-4 bg-black/50 border border-pink-400/30 space-y-3">
+          <!-- Background Music Player -->
+          <div class="rounded-2xl bg-black/35 border border-rose-400/25 p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2.5 min-w-0">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#ff5c8a] animate-pulse shrink-0"></span>
-                <span id="music-status-text" class="text-xs sm:text-sm font-medium text-pink-100/95 truncate">
-                  Tum Se — Teri Baaton Mein Aisa Uljha Jiya
+                <span id="music-dot" class="w-2.5 h-2.5 rounded-full bg-rose-400 animate-pulse shrink-0"></span>
+                <span id="music-status" class="font-mono-tech text-xs sm:text-sm text-rose-100 truncate">
+                  Now Playing: Tum Se — Teri Baaton Mein Aisa Uljha Jiya
                 </span>
               </div>
-              <div class="flex items-center gap-2 shrink-0">
+              <div class="flex items-center gap-2">
                 <button
-                  id="music-toggle-btn"
                   type="button"
-                  class="hidden px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-[#ff5c8a] text-[#0a0608] hover:brightness-110 transition-all"
+                  id="music-toggle-btn"
+                  class="btn-outline-rose font-mono-tech text-xs px-3 py-1.5 rounded-lg cursor-pointer"
                 >
-                  Pause
+                  PAUSE ❚❚
                 </button>
                 <a
-                  id="music-yt-link"
+                  id="youtube-open-link"
                   href="https://www.youtube.com/watch?v=Nnop2walGmM"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider border border-pink-400/40 bg-pink-500/15 text-pink-100 hover:bg-pink-500/30 transition-all"
+                  class="btn-outline-rose font-mono-tech text-xs px-3 py-1.5 rounded-lg"
                 >
-                  Open Song ↗
+                  OPEN SONG ↗
                 </a>
               </div>
             </div>
 
-            <!-- Native HTML5 Audio (Plays instantly if tumse.mp3 is uploaded to GitHub) -->
-            <audio id="bg-audio" src="tumse.mp3" loop preload="auto"></audio>
+            <!-- Native HTML5 Audio (Plays directly from your uploaded Tum Se.mp3) -->
+            <audio id="bg-audio" src="Tum%20Se.mp3" loop preload="auto"></audio>
 
-            <!-- Fallback YouTube Player (Shown automatically if tumse.mp3 is not found) -->
-            <div id="music-player-container" class="hidden w-full overflow-hidden rounded-xl border border-pink-400/25 bg-black/70"></div>
+            <!-- Fallback YouTube Player (Only shown if Tum Se.mp3 cannot load) -->
+            <div id="youtube-fallback" class="hidden rounded-xl overflow-hidden border border-rose-400/20 aspect-video bg-black">
+              <iframe
+                id="youtube-iframe"
+                class="w-full h-full"
+                src=""
+                title="Tum Se - Teri Baaton Mein Aisa Uljha Jiya"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
           </div>
 
-          <!-- Photo Collage Card -->
-          <div class="rounded-2xl p-4 sm:p-5 bg-black/50 border border-pink-400/30 space-y-3.5">
-            <div class="flex items-center justify-between border-b border-pink-400/20 pb-2">
-              <span class="text-[11px] font-bold tracking-[0.2em] uppercase text-[#ff9ebb]">
+          <!-- Photo Collage -->
+          <div class="rounded-2xl bg-black/30 border border-rose-400/25 p-4 sm:p-5 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-tech text-xs tracking-wider uppercase text-rose-300">
                 OUR MEMORIES // PHOTO COLLAGE
               </span>
-              <span class="text-[10px] text-pink-200/60">Tap any photo</span>
+              <span class="font-mono-tech text-[11px] text-rose-200/65">
+                Tap any photo
+              </span>
             </div>
-            <div id="collage-grid" class="grid grid-cols-2 gap-3"></div>
+
+            <div id="photo-collage-grid" class="grid grid-cols-2 gap-3 sm:gap-4"></div>
           </div>
 
-          <!-- Final Sign-Off & Replay -->
+          <!-- Signoff & Replay -->
           <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
-            <p id="final-signoff" class="text-xs sm:text-sm text-pink-200/80 text-center sm:text-left">
-              Forever yours, Yash ❤️
-            </p>
+            <p id="final-signoff" class="font-mono-tech text-sm text-rose-200 rose-glow"></p>
             <button
-              id="replay-btn"
               type="button"
-              class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-pink-400/40 bg-pink-500/10 text-pink-100 hover:bg-pink-500/25 transition-all"
+              id="replay-btn"
+              class="btn-outline-rose font-mono-tech text-xs px-4 py-2 rounded-xl cursor-pointer"
             >
-              Replay Terminal ↻
+              ↻ REPLAY TERMINAL
             </button>
           </div>
         </div>
@@ -302,43 +374,44 @@
     </section>
   </main>
 
-  <!-- Full-Screen Photo Lightbox Modal (Placed at body root so fixed positioning is never clipped) -->
+  <!-- Full-Screen Photo Lightbox (Kept at root of <body> so fixed positioning always works) -->
   <div
     id="photo-lightbox"
-    class="hidden fixed inset-0 z-[60] bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
+    class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
   >
-    <div class="relative max-w-lg w-full flex flex-col items-center gap-3">
-      <div class="w-full flex justify-end">
-        <button
-          id="lightbox-close"
-          type="button"
-          class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider border border-pink-400/60 bg-black/80 text-pink-100 hover:bg-pink-500/30 transition-all"
-        >
-          Close ✕
-        </button>
-      </div>
+    <div class="relative max-w-2xl w-full flex flex-col items-center gap-3">
+      <button
+        type="button"
+        id="lightbox-close"
+        class="self-end font-mono-tech text-xs px-3.5 py-2 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-100 hover:bg-rose-500/35 cursor-pointer"
+      >
+        CLOSE ✕
+      </button>
       <img
         id="lightbox-img"
         src=""
-        alt="Memory"
-        class="max-w-full max-h-[75vh] w-auto h-auto object-contain rounded-2xl border border-pink-400/40 bg-black/50 shadow-[0_0_30px_rgba(255,92,138,0.25)]"
+        alt="Memory photo"
+        class="max-h-[75vh] max-w-full rounded-2xl border border-rose-400/35 shadow-2xl object-contain bg-black"
       />
-      <p id="lightbox-caption" class="text-sm text-pink-100/95 font-medium text-center"></p>
+      <p id="lightbox-caption" class="text-sm sm:text-base text-rose-100 text-center font-medium"></p>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // CONFIGURATION: Personalized for Yashi (Shishi)
+    // CONFIGURATION
     // =========================================================================
     const CONFIG = {
+      recipientName: "Yashi",
       bootLines: [
-        "> INITIALIZING SECURE BIRTHDAY PROTOCOL...",
-        "> TARGET IDENTIFIED: YASHI",
-        "> ENCRYPTED ARCHIVE FOUND: JAN_07_LOVE_LETTER.enc",
-        "> SECURITY STATUS: 4 LAYERS LOCKED — VERIFY IDENTITY TO PROCEED"
+        "> INITIALIZING BIRTHDAY_DECRYPTION_TERMINAL v2.7...",
+        "> TARGET RECIPIENT DETECTED: YASHI ❤️",
+        "> LOADING ENCRYPTED LOVE LETTERS & MEMORIES...",
+        "> SECURITY PROTOCOL ACTIVE. IDENTITY VERIFICATION REQUIRED."
       ],
-      wrongMessages: [
+      wrongResponses: [
         "Ayo madam, you need to know your boyfriend better!",
         "Think harder, love. Our memories are waiting.",
         "Almost there, my favourite human."
@@ -346,52 +419,52 @@
       finalTitle: "Finally! Someone deserves to read this love letter. ❤️",
       finalSignoff: "Forever yours, Yash ❤️",
       songTitle: "Tum Se — Teri Baaton Mein Aisa Uljha Jiya",
-      localAudioFile: "tumse.mp3",
+      localAudioFile: "Tum%20Se.mp3",
       youtubeVideoId: "Nnop2walGmM",
       collagePhotos: [
-        { src: "21025.jpg", caption: "Always looking at you ❤️" },
-        { src: "21024.jpg", caption: "My favourite kiss 😘" },
-        { src: "21023.jpg", caption: "Best feeling ever 🥰" },
-        { src: "21022.jpg", caption: "Us against the world ✨" }
+        { src: "IMG_20261221_045114_923.jpg", caption: "Always looking at you ❤️" },
+        { src: "IMG_20261221_045124_953.jpg", caption: "My favourite kiss 😘" },
+        { src: "IMG_20261221_045137_999.jpg", caption: "Best feeling ever 🥰" },
+        { src: "IMG_20261221_045204_895.jpg", caption: "Us against the world ✨" }
       ],
       layers: [
         {
-          tag: "LAYER 1 // NICKNAME CHECK",
-          title: "BIRTHDAY WISH UNLOCKED",
-          question: "Enter your secret nickname to unlock your birthday wish:",
+          tag: "IDENTITY CHECK",
+          title: "HAPPY BIRTHDAY YASHI 🎂❤️",
+          question: "Enter your nickname to unlock my birthday wish for you:",
           answers: ["shishi"],
-          hint: "Starts with 'S' and rhymes with squishy 😉",
-          triggerConfetti: true,
+          hint: "Hint: The cute nickname I call you (starts with 'S').",
+          celebrateOnUnlock: true,
           message:
             "Happiest birthday yashi i love you so much even when there is so much distance between us i want this to be the best day of your life you hijacked my doka i cant end my day without thinking about you which starts from the first moment i wake up i just want you to be happy in your life i want you to be successful and may god bless you and you fulfil your wishes"
         },
         {
-          tag: "LAYER 2 // QUESTION 1",
-          title: "PART 1 DECRYPTED",
+          tag: "QUESTION 01",
+          title: "DECRYPTED NOTE // PART 01",
           question: "What do I call you when I'm being extra cheesy?",
           answers: ["yashu", "yashi", "rani", "darling", "baby"],
-          hint: "Think of any of the cute pet names I call you (Yashi, Rani, Darling, Baby...)",
-          triggerConfetti: false,
+          hint: "Hint: Think of the sweet pet names I call you (Yashi, Rani, Darling, Baby...).",
+          celebrateOnUnlock: false,
           message:
             "Heheheh yashi darling i call you rani darling yashi yashu start saying agga ga to gaslight you if you are angry or something i like calling you everything but recently i dont like calling you yashu for obvious reasons this is a fun question this is kinda love letter divided in parts and added questions to check if the girl really knows her boyfriend or not jk i know you me very very well and i love you thats all for this"
         },
         {
-          tag: "LAYER 3 // QUESTION 2",
-          title: "PART 2 DECRYPTED",
+          tag: "QUESTION 02",
+          title: "DECRYPTED NOTE // PART 02",
           question: "What is the best day we spent together to get answer type modi you are great",
           answers: ["modi you are great"],
-          hint: "Literally type: modi you are great",
-          triggerConfetti: false,
+          hint: "Hint: Type exactly: modi you are great",
+          celebrateOnUnlock: false,
           message:
             "I thinkk its very hard to tell the best day that we spent together in these years but us being very naughty couple decided to not go anywhere and spend time in bed when i came to sambhajinagar is the best thing we kissed each other for very long time we cuddled and we had fun we also slept hugging each other then we went out and shopped clothes for me i always dreamed of you picking clothes for me and me goingt to try it one by one and showing it to you while you will be waiting for me outside then i guess we went to eat manchurian i just cant forget all those great moments i spent with you yashi you are the greatest girl and you are the most beautiful girl in this world maybe 17th may is also the best day and when it comes to kiss the best kiss for me is every kiss we did but when you kiss me like i am yours with literally kissing like you want me is the best kiss i love youuuu"
         },
         {
-          tag: "LAYER 4 // QUESTION 3",
-          title: "PART 3 DECRYPTED",
+          tag: "QUESTION 03",
+          title: "DECRYPTED NOTE // MY CONFESSION",
           question: "What is name of your father?",
           answers: ["suresh mududge"],
-          hint: "Full name: First name + Surname",
-          triggerConfetti: false,
+          hint: "Hint: Full name — Suresh ...",
+          celebrateOnUnlock: false,
           message:
             "Babe i remember how hurt you were when i ruined your birthday last year and i promised you that i will definitely try to yk erase my mistake by making your this years birthday super cool i am not saying i made it cool but i am trying this is the letter in which i am showing my love you always keep asking me that how do i look what do you think about me what are things that you like in me. but i never answer to your questions this is my confession i want to tell everyone that i love this girl madly this girl drives me crezy when she is with me she hits my g spot when she makes some mistake while speaking and i love to troll her very much ik i dont listen to your things but i always like you telling everything to me and i love the way you breathe jk i love the way you understand me yashii you complete me without you i was a complete incomplete person you are the one who is behind me actually abhi muze kuch sujh nahi raha kya likhu aur i love you spam already kiya hai chal end karte hai ek qn ke sath bata who loves more"
         }
@@ -399,42 +472,44 @@
     };
 
     // =========================================================================
-    // STATE & DOM REFERENCES
+    // STATE & DOM ELEMENTS
     // =========================================================================
     let currentLayerIndex = 0;
     let wrongAttempts = 0;
     let isBusy = false;
+    let isAudioPlaying = false;
 
     const el = {
       statusBadge: document.getElementById("status-badge"),
-      bootLog: document.getElementById("boot-log"),
-      progressWrapper: document.getElementById("progress-wrapper"),
-      progressLabel: document.getElementById("progress-label"),
       progressBar: document.getElementById("progress-bar"),
+      progressCount: document.getElementById("progress-count"),
+      bootLog: document.getElementById("boot-log"),
       unlockedMessages: document.getElementById("unlocked-messages"),
-      promptCard: document.getElementById("prompt-card"),
+      challengeBox: document.getElementById("challenge-box"),
       layerTag: document.getElementById("layer-tag"),
-      attemptIndicator: document.getElementById("attempt-indicator"),
-      layerQuestion: document.getElementById("layer-question"),
-      passcodeForm: document.getElementById("passcode-form"),
-      passcodeInput: document.getElementById("passcode-input"),
+      questionText: document.getElementById("question-text"),
+      answerForm: document.getElementById("answer-form"),
+      answerInput: document.getElementById("answer-input"),
       submitBtn: document.getElementById("submit-btn"),
-      feedbackBox: document.getElementById("feedback-box"),
-      finalChoiceCard: document.getElementById("final-choice-card"),
+      feedbackMsg: document.getElementById("feedback-msg"),
+      hintBox: document.getElementById("hint-box"),
+      finalChoiceBox: document.getElementById("final-choice-box"),
       btnYashashree: document.getElementById("btn-yashashree"),
       btnYash: document.getElementById("btn-yash"),
       choiceFeedback: document.getElementById("choice-feedback"),
-      finalSection: document.getElementById("final-section"),
+      finalCelebration: document.getElementById("final-celebration"),
       finalTitle: document.getElementById("final-title"),
       finalSignoff: document.getElementById("final-signoff"),
-      musicBar: document.getElementById("music-bar"),
-      musicStatusText: document.getElementById("music-status-text"),
-      musicToggleBtn: document.getElementById("music-toggle-btn"),
       bgAudio: document.getElementById("bg-audio"),
-      musicPlayerContainer: document.getElementById("music-player-container"),
-      collageGrid: document.getElementById("collage-grid"),
+      musicStatus: document.getElementById("music-status"),
+      musicToggleBtn: document.getElementById("music-toggle-btn"),
+      musicDot: document.getElementById("music-dot"),
+      youtubeFallback: document.getElementById("youtube-fallback"),
+      youtubeIframe: document.getElementById("youtube-iframe"),
+      youtubeOpenLink: document.getElementById("youtube-open-link"),
+      photoCollageGrid: document.getElementById("photo-collage-grid"),
       replayBtn: document.getElementById("replay-btn"),
-      photoLightbox: document.getElementById("photo-lightbox"),
+      lightbox: document.getElementById("photo-lightbox"),
       lightboxImg: document.getElementById("lightbox-img"),
       lightboxCaption: document.getElementById("lightbox-caption"),
       lightboxClose: document.getElementById("lightbox-close"),
@@ -442,34 +517,44 @@
     };
 
     // =========================================================================
-    // HELPERS: Sleep, Typewriter, Text Scramble
+    // UTILITY HELPERS
     // =========================================================================
-    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
     function normalizeAnswer(str) {
-      return str.toLowerCase().trim().replace(/\s+/g, " ");
+      return str
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, " ");
     }
 
-    async function typeLine(container, text, speed = 22) {
+    function updateProgress() {
+      const total = CONFIG.layers.length;
+      const pct = Math.min(100, Math.round((currentLayerIndex / total) * 100));
+      el.progressBar.style.width = `${pct}%`;
+      el.progressCount.textContent = `${currentLayerIndex} / ${total} LAYERS`;
+    }
+
+    // Typewriter effect for boot lines
+    async function typeBootLine(text) {
       const p = document.createElement("p");
-      p.className = "leading-relaxed";
-      const span = document.createElement("span");
       const cursor = document.createElement("span");
       cursor.className = "cursor-blink";
-      p.appendChild(span);
+      el.bootLog.appendChild(p);
       p.appendChild(cursor);
-      container.appendChild(p);
 
       for (let i = 0; i < text.length; i++) {
-        span.textContent += text[i];
-        await sleep(speed);
+        p.insertBefore(document.createTextNode(text[i]), cursor);
+        await wait(16);
       }
       cursor.remove();
+      await wait(180);
     }
 
+    // Text-scrambling decryption reveal effect
     async function scrambleReveal(targetEl, finalText) {
-      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&*";
-      const totalFrames = 20;
+      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#@$%&*♡";
+      const totalFrames = 26;
       const len = finalText.length;
 
       for (let frame = 0; frame <= totalFrames; frame++) {
@@ -478,222 +563,238 @@
 
         const scrambleWindow = Math.min(len, revealedCount + 28);
         for (let i = revealedCount; i < scrambleWindow; i++) {
-          output += finalText[i] === " " ? " " : chars[Math.floor(Math.random() * chars.length)];
+          output += finalText[i] === " "
+            ? " "
+            : chars[Math.floor(Math.random() * chars.length)];
         }
-
         targetEl.textContent = output;
-        await sleep(24);
+        await wait(24);
       }
       targetEl.textContent = finalText;
     }
 
     // =========================================================================
-    // CONFETTI ENGINE (Rose-Pink Celebration)
+    // CONFETTI ENGINE (ROSE-PINK THEME)
     // =========================================================================
     let confettiParticles = [];
-    let confettiFrameId = null;
+    let confettiAnimating = false;
 
     function resizeConfettiCanvas() {
       el.confettiCanvas.width = window.innerWidth;
       el.confettiCanvas.height = window.innerHeight;
     }
 
-    function launchConfetti(count = 130) {
+    function launchConfetti(count = 95) {
       resizeConfettiCanvas();
-      const colors = ["#ff5c8a", "#ff9ebb", "#ffd1e0", "#ffffff", "#ff2e63"];
-      confettiParticles = [];
+      const colors = ["#fb7185", "#f43f5e", "#fda4af", "#fbcfe8", "#ffffff", "#f472b6"];
 
       for (let i = 0; i < count; i++) {
         confettiParticles.push({
           x: Math.random() * el.confettiCanvas.width,
-          y: -20 - Math.random() * el.confettiCanvas.height * 0.4,
+          y: -20 - Math.random() * 140,
           w: 6 + Math.random() * 6,
-          h: 4 + Math.random() * 8,
-          vx: (Math.random() - 0.5) * 3.5,
-          vy: 2.2 + Math.random() * 4.2,
-          rot: Math.random() * 360,
-          vRot: (Math.random() - 0.5) * 10,
+          h: 8 + Math.random() * 8,
+          vx: (Math.random() - 0.5) * 4.2,
+          vy: 2.6 + Math.random() * 4.2,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.2,
           color: colors[Math.floor(Math.random() * colors.length)],
           alpha: 1
         });
       }
 
-      if (confettiFrameId) cancelAnimationFrame(confettiFrameId);
-      animateConfetti();
+      if (!confettiAnimating) {
+        confettiAnimating = true;
+        requestAnimationFrame(renderConfetti);
+      }
     }
 
-    function animateConfetti() {
+    function renderConfetti() {
       const ctx = el.confettiCanvas.getContext("2d");
       ctx.clearRect(0, 0, el.confettiCanvas.width, el.confettiCanvas.height);
 
-      let alive = false;
+      confettiParticles = confettiParticles.filter((p) => p.alpha > 0.02);
+
       for (const p of confettiParticles) {
         p.x += p.vx;
         p.y += p.vy;
         p.rot += p.vRot;
-        if (p.y > el.confettiCanvas.height * 0.8) {
+        if (p.y > el.confettiCanvas.height * 0.78) {
           p.alpha -= 0.02;
         }
-        if (p.alpha > 0 && p.y < el.confettiCanvas.height + 30) {
-          alive = true;
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, p.alpha);
-          ctx.translate(p.x, p.y);
-          ctx.rotate((p.rot * Math.PI) / 180);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-          ctx.restore();
-        }
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
       }
 
-      if (alive) {
-        confettiFrameId = requestAnimationFrame(animateConfetti);
+      if (confettiParticles.length > 0) {
+        requestAnimationFrame(renderConfetti);
       } else {
-        ctx.clearRect(0, 0, el.confettiCanvas.width, el.confettiCanvas.height);
-        confettiFrameId = null;
+        confettiAnimating = false;
       }
     }
 
     // =========================================================================
-    // PHOTO COLLAGE & BACKGROUND MUSIC
+    // PHOTO COLLAGE & LIGHTBOX
     // =========================================================================
-    function renderPhotoCollage() {
-      el.collageGrid.innerHTML = "";
+    function buildPhotoCollage() {
+      el.photoCollageGrid.innerHTML = "";
 
       CONFIG.collagePhotos.forEach((photo, idx) => {
-        const figure = document.createElement("figure");
-        figure.className =
-          "group relative overflow-hidden rounded-xl border border-pink-400/35 bg-black/40 aspect-square cursor-pointer shadow-[0_4px_20px_rgba(0,0,0,0.45)]";
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "photo-card rounded-xl text-left focus:outline-none focus:ring-2 focus:ring-rose-400";
 
         const img = document.createElement("img");
         img.src = photo.src;
-        img.alt = photo.caption || `Memory ${idx + 1}`;
-        img.className = "w-full h-full object-cover transition-transform duration-500 group-hover:scale-105";
-        img.dataset.triedUpper = "false";
-        img.onerror = function () {
-          if (this.dataset.triedUpper === "false" && photo.src.endsWith(".jpg")) {
-            this.dataset.triedUpper = "true";
-            this.src = photo.src.replace(/\.jpg$/, ".JPG");
-            return;
-          }
-          this.onerror = null;
-          this.src = `https://placehold.co/600x600/2a101b/ff9ebb?text=${encodeURIComponent(photo.src)}`;
+        img.alt = photo.caption;
+        img.loading = "lazy";
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = `https://placehold.co/600x600/2a1020/fda4af?text=${encodeURIComponent(photo.src)}`;
         };
 
-        figure.appendChild(img);
+        const captionBar = document.createElement("div");
+        captionBar.className = "px-3 py-2 text-xs text-rose-100/90 bg-black/55 border-t border-rose-400/15 truncate";
+        captionBar.textContent = photo.caption;
 
-        if (photo.caption) {
-          const cap = document.createElement("figcaption");
-          cap.className =
-            "absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-2.5 py-2 text-[11px] sm:text-xs text-pink-100/95 truncate";
-          cap.textContent = photo.caption;
-          figure.appendChild(cap);
-        }
+        card.appendChild(img);
+        card.appendChild(captionBar);
 
-        figure.addEventListener("click", () => {
-          el.lightboxImg.src = img.currentSrc || img.src;
-          el.lightboxCaption.textContent = photo.caption || "";
-          el.photoLightbox.classList.remove("hidden");
+        card.addEventListener("click", () => {
+          openLightbox(img.src, photo.caption);
         });
 
-        el.collageGrid.appendChild(figure);
+        el.photoCollageGrid.appendChild(card);
       });
     }
 
-    function showYouTubeFallback() {
-      if (!CONFIG.youtubeVideoId) return;
-
-      el.musicToggleBtn.classList.add("hidden");
-      el.musicPlayerContainer.classList.remove("hidden");
-      el.musicPlayerContainer.innerHTML = "";
-      el.musicStatusText.textContent = `Tap Play: ${CONFIG.songTitle}`;
-
-      const iframe = document.createElement("iframe");
-      iframe.width = "100%";
-      iframe.height = "200";
-      iframe.src = `https://www.youtube.com/embed/${CONFIG.youtubeVideoId}?autoplay=1&playsinline=1&rel=0`;
-      iframe.title = CONFIG.songTitle;
-      iframe.frameBorder = "0";
-      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-      iframe.allowFullscreen = true;
-      iframe.className = "block w-full";
-
-      el.musicPlayerContainer.appendChild(iframe);
+    function openLightbox(src, caption) {
+      el.lightboxImg.src = src;
+      el.lightboxCaption.textContent = caption;
+      el.lightbox.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
     }
 
-    function startBackgroundMusic() {
-      el.musicStatusText.textContent = `Now Playing: ${CONFIG.songTitle}`;
+    function closeLightbox() {
+      el.lightbox.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    el.lightboxClose.addEventListener("click", closeLightbox);
+    el.lightbox.addEventListener("click", (e) => {
+      if (e.target === el.lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !el.lightbox.classList.contains("hidden")) {
+        closeLightbox();
+      }
+    });
+
+    // =========================================================================
+    // MUSIC PLAYER (LOCAL MP3 WITH YOUTUBE FALLBACK)
+    // =========================================================================
+    function showYoutubeFallback() {
+      el.musicToggleBtn.classList.add("hidden");
+      el.musicStatus.textContent = `Tap Play: ${CONFIG.songTitle}`;
+      el.musicDot.classList.remove("animate-pulse");
+      el.youtubeIframe.src = `https://www.youtube.com/embed/${CONFIG.youtubeVideoId}?rel=0`;
+      el.youtubeFallback.classList.remove("hidden");
+    }
+
+    function startMusic() {
       el.bgAudio.src = CONFIG.localAudioFile;
-      el.bgAudio.volume = 0.85;
+      el.youtubeFallback.classList.add("hidden");
+      el.musicToggleBtn.classList.remove("hidden");
+      el.musicStatus.textContent = `Now Playing: ${CONFIG.songTitle}`;
 
       const playPromise = el.bgAudio.play();
       if (playPromise !== undefined) {
         playPromise
           .then(() => {
-            el.musicToggleBtn.classList.remove("hidden");
-            el.musicToggleBtn.textContent = "Pause";
-            el.musicPlayerContainer.classList.add("hidden");
+            isAudioPlaying = true;
+            el.musicToggleBtn.textContent = "PAUSE ❚❚";
+            el.musicDot.classList.add("animate-pulse");
           })
           .catch(() => {
-            showYouTubeFallback();
+            // If MP3 is missing or blocked, show YouTube fallback
+            if (el.bgAudio.error || el.bgAudio.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+              showYoutubeFallback();
+            } else {
+              isAudioPlaying = false;
+              el.musicToggleBtn.textContent = "PLAY ▶";
+              el.musicDot.classList.remove("animate-pulse");
+            }
           });
-      } else {
-        showYouTubeFallback();
       }
     }
 
-    // =========================================================================
-    // TERMINAL FLOW LOGIC
-    // =========================================================================
-    function updateProgress() {
-      const total = CONFIG.layers.length;
-      const pct = Math.round((currentLayerIndex / total) * 100);
-      el.progressLabel.textContent = `${currentLayerIndex} / ${total} LAYERS`;
-      el.progressBar.style.width = `${pct}%`;
-    }
-
-    function showFeedback(message, isError = true) {
-      el.feedbackBox.textContent = message;
-      el.feedbackBox.classList.remove(
-        "hidden",
-        "border-red-400/50",
-        "bg-red-500/15",
-        "text-red-200",
-        "border-emerald-400/50",
-        "bg-emerald-500/15",
-        "text-emerald-200"
-      );
-
-      if (isError) {
-        el.feedbackBox.classList.add("border-red-400/50", "bg-red-500/15", "text-red-200");
-      } else {
-        el.feedbackBox.classList.add("border-emerald-400/50", "bg-emerald-500/15", "text-emerald-200");
+    el.bgAudio.addEventListener("error", () => {
+      if (!el.finalCelebration.classList.contains("hidden")) {
+        showYoutubeFallback();
       }
-    }
+    });
 
-    function loadCurrentLayer() {
-      const layer = CONFIG.layers[currentLayerIndex];
+    el.musicToggleBtn.addEventListener("click", () => {
+      if (isAudioPlaying) {
+        el.bgAudio.pause();
+        isAudioPlaying = false;
+        el.musicToggleBtn.textContent = "PLAY ▶";
+        el.musicDot.classList.remove("animate-pulse");
+      } else {
+        el.bgAudio.play()
+          .then(() => {
+            isAudioPlaying = true;
+            el.musicToggleBtn.textContent = "PAUSE ❚❚";
+            el.musicDot.classList.add("animate-pulse");
+          })
+          .catch(() => {
+            showYoutubeFallback();
+          });
+      }
+    });
+
+    // =========================================================================
+    // LAYER FLOW & SUBMISSION LOGIC
+    // =========================================================================
+    function renderCurrentLayer() {
       wrongAttempts = 0;
+      el.feedbackMsg.classList.add("hidden");
+      el.hintBox.classList.add("hidden");
+      el.answerInput.value = "";
+
+      if (currentLayerIndex >= CONFIG.layers.length) {
+        el.challengeBox.classList.add("hidden");
+        el.statusBadge.textContent = "FINAL QUESTION";
+        el.finalChoiceBox.classList.remove("hidden");
+        el.finalChoiceBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      const layer = CONFIG.layers[currentLayerIndex];
       el.layerTag.textContent = layer.tag;
-      el.layerQuestion.textContent = layer.question;
-      el.attemptIndicator.textContent = "";
-      el.passcodeInput.value = "";
-      el.feedbackBox.classList.add("hidden");
-      el.promptCard.classList.remove("hidden");
-      updateProgress();
-      setTimeout(() => el.passcodeInput.focus(), 80);
+      el.questionText.textContent = layer.question;
+      el.statusBadge.textContent = `LOCKED // ${layer.tag}`;
+      el.challengeBox.classList.remove("hidden");
+
+      setTimeout(() => el.answerInput.focus(), 120);
     }
 
     async function appendUnlockedMessage(layer) {
       const card = document.createElement("article");
-      card.className = "rounded-2xl p-4 sm:p-5 bg-black/50 border border-pink-400/35 space-y-2.5 fade-up";
+      card.className = "rounded-2xl bg-rose-950/30 border border-rose-400/30 p-4 sm:p-5 space-y-2 fade-up";
 
       const header = document.createElement("div");
-      header.className = "flex items-center justify-between text-[11px] font-bold tracking-[0.18em] uppercase text-[#ff9ebb] border-b border-pink-400/20 pb-2";
-      header.innerHTML = `<span>${layer.title}</span><span class="text-emerald-300">✓ VERIFIED</span>`;
+      header.className = "flex items-center justify-between gap-2 font-mono-tech text-xs text-rose-300";
+      header.innerHTML = `<span>✓ ${layer.title}</span><span class="text-rose-400/80">DECRYPTED</span>`;
 
       const body = document.createElement("p");
-      body.className = "letter-text text-sm sm:text-[15px] text-pink-50/95 whitespace-pre-line";
+      body.className = "text-sm sm:text-base text-rose-50/95 leading-relaxed whitespace-pre-wrap";
 
       card.appendChild(header);
       card.appendChild(body);
@@ -703,151 +804,112 @@
       await scrambleReveal(body, layer.message);
     }
 
-    function triggerFinalCelebration() {
-      el.finalChoiceCard.classList.add("hidden");
-      el.statusBadge.textContent = "UNLOCKED";
-      el.statusBadge.classList.remove("bg-pink-500/15", "text-[#ff9ebb]");
-      el.statusBadge.classList.add("bg-emerald-500/20", "border-emerald-400/50", "text-emerald-200");
-
-      el.finalTitle.textContent = CONFIG.finalTitle;
-      el.finalSignoff.textContent = CONFIG.finalSignoff;
-
-      renderPhotoCollage();
-      el.finalSection.classList.remove("hidden");
-      launchConfetti(160);
-      startBackgroundMusic();
-
-      setTimeout(() => {
-        el.finalSection.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 120);
-    }
-
-    async function startTerminal() {
-      isBusy = true;
-      currentLayerIndex = 0;
-      wrongAttempts = 0;
-
-      // Reset UI
-      el.bgAudio.pause();
-      el.bgAudio.currentTime = 0;
-      el.musicPlayerContainer.innerHTML = "";
-      el.musicPlayerContainer.classList.add("hidden");
-      el.musicToggleBtn.classList.add("hidden");
-      el.bootLog.innerHTML = "";
-      el.unlockedMessages.innerHTML = "";
-      el.promptCard.classList.add("hidden");
-      el.finalChoiceCard.classList.add("hidden");
-      el.choiceFeedback.classList.add("hidden");
-      el.finalSection.classList.add("hidden");
-      el.progressWrapper.classList.add("hidden");
-      el.statusBadge.textContent = "LOCKED";
-      el.statusBadge.classList.remove("bg-emerald-500/20", "border-emerald-400/50", "text-emerald-200");
-      el.statusBadge.classList.add("bg-pink-500/15", "text-[#ff9ebb]");
-
-      for (const line of CONFIG.bootLines) {
-        await typeLine(el.bootLog, line, 18);
-        await sleep(140);
-      }
-
-      el.progressWrapper.classList.remove("hidden");
-      loadCurrentLayer();
-      isBusy = false;
-    }
-
-    // =========================================================================
-    // EVENT LISTENERS
-    // =========================================================================
-    el.passcodeForm.addEventListener("submit", async (e) => {
+    el.answerForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (isBusy) return;
 
-      const rawInput = el.passcodeInput.value;
-      const cleaned = normalizeAnswer(rawInput);
-      if (!cleaned) return;
+      const userVal = normalizeAnswer(el.answerInput.value);
+      if (!userVal) {
+        el.answerInput.focus();
+        return;
+      }
 
       const layer = CONFIG.layers[currentLayerIndex];
-      const isCorrect = layer.answers.some((ans) => normalizeAnswer(ans) === cleaned);
+      const isCorrect = layer.answers.some((ans) => normalizeAnswer(ans) === userVal);
 
       if (isCorrect) {
         isBusy = true;
-        showFeedback("> ACCESS GRANTED. DECRYPTING MESSAGE...", false);
-        await sleep(320);
+        el.submitBtn.disabled = true;
+        el.feedbackMsg.classList.add("hidden");
+        el.hintBox.classList.add("hidden");
 
-        if (layer.triggerConfetti) {
-          launchConfetti(110);
+        if (layer.celebrateOnUnlock) {
+          launchConfetti(85);
         }
-
-        el.promptCard.classList.add("hidden");
-        await appendUnlockedMessage(layer);
 
         currentLayerIndex++;
         updateProgress();
+        await appendUnlockedMessage(layer);
 
-        if (currentLayerIndex < CONFIG.layers.length) {
-          loadCurrentLayer();
-        } else {
-          // All 4 layers done -> show final "Who loves more?" choice
-          el.finalChoiceCard.classList.remove("hidden");
-          el.finalChoiceCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
-
+        el.submitBtn.disabled = false;
         isBusy = false;
+        renderCurrentLayer();
       } else {
         wrongAttempts++;
-        const msgIndex = Math.min(wrongAttempts - 1, CONFIG.wrongMessages.length - 1);
-        let errText = `> ${CONFIG.wrongMessages[msgIndex]}`;
-        if (wrongAttempts >= 2 && layer.hint) {
-          errText += `  [Hint: ${layer.hint}]`;
-        }
-        el.attemptIndicator.textContent = `Attempts: ${wrongAttempts}`;
-        showFeedback(errText, true);
+        const msgIdx = Math.min(wrongAttempts - 1, CONFIG.wrongResponses.length - 1);
+        el.feedbackMsg.textContent = `> ACCESS DENIED: ${CONFIG.wrongResponses[msgIdx]}`;
+        el.feedbackMsg.classList.remove("hidden");
 
-        el.promptCard.classList.remove("shake");
-        void el.promptCard.offsetWidth;
-        el.promptCard.classList.add("shake");
-        el.passcodeInput.select();
+        if (wrongAttempts >= 2 && layer.hint) {
+          el.hintBox.textContent = `> ${layer.hint}`;
+          el.hintBox.classList.remove("hidden");
+        }
+
+        el.challengeBox.classList.remove("animate-shake");
+        void el.challengeBox.offsetWidth;
+        el.challengeBox.classList.add("animate-shake");
+        el.answerInput.select();
       }
     });
 
+    // =========================================================================
+    // FINAL CHOICE: YASHASHREE VS YASH
+    // =========================================================================
     el.btnYashashree.addEventListener("click", () => {
       el.choiceFeedback.textContent = "> WRONG ANSWER";
       el.choiceFeedback.classList.remove("hidden");
-      el.btnYashashree.classList.remove("shake");
+
+      el.btnYashashree.classList.remove("animate-shake");
       void el.btnYashashree.offsetWidth;
-      el.btnYashashree.classList.add("shake");
+      el.btnYashashree.classList.add("animate-shake");
     });
 
     el.btnYash.addEventListener("click", () => {
-      triggerFinalCelebration();
+      el.finalChoiceBox.classList.add("hidden");
+      el.statusBadge.textContent = "UNLOCKED ❤️";
+      el.finalTitle.textContent = CONFIG.finalTitle;
+      el.finalSignoff.textContent = CONFIG.finalSignoff;
+
+      buildPhotoCollage();
+      el.finalCelebration.classList.remove("hidden");
+      launchConfetti(140);
+      startMusic();
+
+      el.finalCelebration.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
-    el.musicToggleBtn.addEventListener("click", () => {
-      if (el.bgAudio.paused) {
-        el.bgAudio.play();
-        el.musicToggleBtn.textContent = "Pause";
-      } else {
-        el.bgAudio.pause();
-        el.musicToggleBtn.textContent = "Play";
+    // =========================================================================
+    // REPLAY & BOOT SEQUENCE
+    // =========================================================================
+    async function startTerminal() {
+      currentLayerIndex = 0;
+      wrongAttempts = 0;
+      isBusy = false;
+
+      el.bgAudio.pause();
+      el.bgAudio.currentTime = 0;
+      isAudioPlaying = false;
+      el.youtubeIframe.src = "";
+
+      el.bootLog.innerHTML = "";
+      el.unlockedMessages.innerHTML = "";
+      el.challengeBox.classList.add("hidden");
+      el.finalChoiceBox.classList.add("hidden");
+      el.choiceFeedback.classList.add("hidden");
+      el.finalCelebration.classList.add("hidden");
+      el.statusBadge.textContent = "BOOTING...";
+      updateProgress();
+
+      for (const line of CONFIG.bootLines) {
+        await typeBootLine(line);
       }
-    });
 
-    el.lightboxClose.addEventListener("click", () => {
-      el.photoLightbox.classList.add("hidden");
-    });
+      renderCurrentLayer();
+    }
 
-    el.photoLightbox.addEventListener("click", (e) => {
-      if (e.target === el.photoLightbox) {
-        el.photoLightbox.classList.add("hidden");
-      }
-    });
-
-    el.replayBtn.addEventListener("click", () => {
-      startTerminal();
-    });
-
+    el.replayBtn.addEventListener("click", startTerminal);
     window.addEventListener("resize", resizeConfettiCanvas);
 
-    // Start terminal on window load
     window.onload = function () {
       resizeConfettiCanvas();
       startTerminal();
